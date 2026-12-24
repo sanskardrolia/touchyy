@@ -42,19 +42,13 @@ const GROUPS: Group[] = [
 ];
 
 export default function Actions() {
+  const items = GROUPS.flatMap((g) => g.items);
   return (
-    <div className="actions-list">
-      {GROUPS.map((g, gi) => (
-        <div className="act-group" key={g.title} data-reveal style={{ "--i": gi % 3 } as React.CSSProperties}>
-          <h3>{g.title}</h3>
-          <dl>
-            {g.items.map((it) => (
-              <div className="act" key={it.name}>
-                <dt style={{ "--c": it.color } as React.CSSProperties}>{it.name}</dt>
-                <dd>{it.what}</dd>
-              </div>
-            ))}
-          </dl>
+    <div className="cells">
+      {items.map((it, i) => (
+        <div className="cell" key={it.name} data-reveal style={{ "--i": i % 3 } as React.CSSProperties}>
+          <h3><span className="dot" style={{ "--c": it.color } as React.CSSProperties} />{it.name}</h3>
+          <p>{it.what}</p>
         </div>
       ))}
     </div>
