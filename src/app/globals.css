@@ -232,6 +232,7 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 
 /* ---------- Final call + footer ---------- */
 .final { text-align: center; }
+.final .lede { margin-inline: auto; max-inline-size: 60ch; text-wrap: balance; }
 .final .hero-cta { margin-top: 2rem; }
 .foot { border-top: 1px solid var(--line); padding-block: 2.25rem; color: var(--muted); font-size: .95rem; }
 .foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
