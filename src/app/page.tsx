@@ -73,7 +73,7 @@ export default function Home() {
           </p>
           <h1 id="hero-h" data-reveal style={{ ["--i" as string]: 1 }}>Use the edges of your trackpad.</h1>
           <p className="lede" data-reveal style={{ ["--i" as string]: 2 }}>
-            Tap twice and slide along any edge to control volume, brightness, scroll, zoom, tabs, or video — with haptic steps and built-in auto-updates.
+            Tap twice and slide any edge to adjust volume, brightness, scroll, zoom, or video.
           </p>
           <ul className="hero-pills" data-reveal style={{ ["--i" as string]: 3 }} aria-label="Key capabilities">
             {HERO_FEATURES.map((item) => (
