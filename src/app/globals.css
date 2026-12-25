@@ -116,13 +116,22 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 .hud .fill { height: 100%; border-radius: inherit; transition: width 130ms var(--ease); }
 .pad-wrap { display: grid; gap: 1rem; }
 .pad-svg { width: 100%; height: auto; overflow: visible; }
+.pad-interactive { cursor: pointer; touch-action: none; user-select: none; }
+.pad-interactive.is-active { cursor: grabbing; }
+.pad-pulse { transform-box: fill-box; transform-origin: center; animation: pad-ripple 460ms var(--ease) forwards; pointer-events: none; }
+@keyframes pad-ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
 .pad-caption { color: var(--night-ink); font-size: 1.05rem; line-height: 1.45; min-height: 3.2em; }
 .pad-caption b { font-weight: 600; }
 .stage-card kbd { background: rgba(255, 255, 255, .08); border-color: var(--night-line); }
-.stage-ctl { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.play { background: transparent; border: 0; color: var(--night-ink); cursor: pointer; padding: .4em .95em; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--night-line); min-width: 6.2em; transition: background-color 160ms; }
+.stage-ctl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--night-line); padding-top: 1rem; }
+.stage-status { display: inline-flex; align-items: center; gap: .6rem; color: var(--night-dim); font-size: .92rem; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--night-dim); flex: none; transition: background-color 150ms, box-shadow 150ms; }
+.status-dot.armed { background: var(--c, #ff9f0a); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, #ff9f0a) 30%, transparent); }
+.status-dot.active { background: var(--c, #30d158); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, #30d158) 38%, transparent); }
+.stage-actions { display: flex; align-items: center; gap: .5rem; }
+.play { background: transparent; border: 0; color: var(--night-ink); cursor: pointer; padding: .4em .95em; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--night-line); font-size: .88rem; transition: background-color 160ms; }
 .play:hover { background: rgba(255, 255, 255, .08); }
-.scrub { flex: 1 1 14rem; accent-color: var(--night-ink); height: 1.5rem; }
+.play[aria-pressed="true"] { background: rgba(255, 255, 255, .12); }
 
 /* ---------- How it works ---------- */
 .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 4rem); text-align: left; }

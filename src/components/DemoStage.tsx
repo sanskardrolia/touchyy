@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 type Edge = "left" | "right" | "top" | "bottom";
 type DemoId = "brightness" | "volume" | "scroll" | "zoom" | "tabs" | "seek" | "desktops";
+type GesturePhase = "idle" | "armed" | "active";
 
 type Demo = {
   id: DemoId;
@@ -15,44 +16,55 @@ type Demo = {
 };
 
 const DEMOS: Demo[] = [
-  { id: "brightness", label: "Brightness", edge: "left", color: "#ff9f0a", steps: 10, caption: <><b>Left edge, slide up.</b> Brightness rises in 5% steps. Each step clicks.</> },
-  { id: "volume", label: "Volume", edge: "bottom", color: "#30d158", steps: 10, caption: <><b>Bottom edge, slide right.</b> Volume rises in 5% steps and lands on round numbers.</> },
-  { id: "scroll", label: "Scroll", edge: "right", color: "#0a84ff", steps: 0, caption: <><b>Right edge, slide down.</b> The page under your pointer scrolls. Reverse it, or change the speed, in Settings.</> },
-  { id: "zoom", label: "Zoom", edge: "right", color: "#f5bf00", steps: 6, caption: <><b>Right edge, slide up.</b> Each step sends <kbd>⌘</kbd> <kbd>+</kbd> to the app in front.</> },
-  { id: "tabs", label: "Tabs", edge: "bottom", color: "#32ade6", steps: 3, caption: <><b>Bottom edge, slide right.</b> Each step moves to the next tab with <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>]</kbd>.</> },
-  { id: "seek", label: "Video seek", edge: "top", color: "#bf5af2", steps: 0, caption: <><b>Top edge, slide right.</b> Scrub through a video in your browser or player.</> },
-  { id: "desktops", label: "Desktops", edge: "top", color: "#00bdae", steps: 2, caption: <><b>Top edge, slide right.</b> Each step moves to the next desktop with <kbd>⌃</kbd> <kbd>→</kbd>.</> },
+  { id: "brightness", label: "Brightness", edge: "left", color: "#ff9f0a", steps: 10, caption: <><b>Left edge, drag up.</b> Brightness rises in 5% steps with a haptic click.</> },
+  { id: "volume", label: "Volume", edge: "bottom", color: "#30d158", steps: 10, caption: <><b>Bottom edge, drag right.</b> Volume rises in 5% steps on round numbers.</> },
+  { id: "scroll", label: "Scroll", edge: "right", color: "#0a84ff", steps: 0, caption: <><b>Right edge, drag down.</b> Smoothly scrolls the window under your pointer.</> },
+  { id: "zoom", label: "Zoom", edge: "right", color: "#f5bf00", steps: 6, caption: <><b>Right edge, drag up.</b> Sends <kbd>⌘</kbd> <kbd>+</kbd> / <kbd>⌘</kbd> <kbd>−</kbd> in steps.</> },
+  { id: "tabs", label: "Tabs", edge: "bottom", color: "#32ade6", steps: 3, caption: <><b>Bottom edge, drag right.</b> Switches tabs with <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>]</kbd>.</> },
+  { id: "seek", label: "Video seek", edge: "top", color: "#bf5af2", steps: 0, caption: <><b>Top edge, drag right.</b> Scrubs through video in browsers or players.</> },
+  { id: "desktops", label: "Desktops", edge: "top", color: "#00bdae", steps: 2, caption: <><b>Top edge, drag right.</b> Moves between spaces with <kbd>⌃</kbd> <kbd>→</kbd>.</> },
 ];
 
-const LOOP_MS = 7200;
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-/** One shared timeline for the finger and the screen: tap, lift, tap, slide, hold, lift. */
-function timeline(t: number) {
-  const tapDown1 = t >= 0.05 && t < 0.12;
-  const touching = tapDown1 || (t >= 0.2 && t < 0.88);
-  const sliding = t >= 0.3 && t < 0.88;
-  const p = ease(clamp((t - 0.3) / 0.52));
-  // A short ring when a finger lands.
-  const land = t >= 0.05 && t < 0.1 ? (t - 0.05) / 0.05 : t >= 0.2 && t < 0.25 ? (t - 0.2) / 0.05 : -1;
-  return { touching, sliding, p, land };
-}
+const DEFAULT_DEMO_FOR_EDGE: Record<Edge, DemoId> = {
+  left: "brightness",
+  bottom: "volume",
+  right: "scroll",
+  top: "seek",
+};
 
 const PAD_W = 300;
 const PAD_H = 200;
+const ARM_WINDOW_MS = 950;
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 function fingerAt(edge: Edge, p: number, id: DemoId) {
   switch (edge) {
-    case "left": return { x: 17, y: lerp(150, 50, p) };
-    case "right": return id === "scroll" ? { x: PAD_W - 17, y: lerp(50, 150, p) } : { x: PAD_W - 17, y: lerp(150, 50, p) };
-    case "bottom": return { x: lerp(70, 230, p), y: PAD_H - 17 };
-    case "top": return { x: lerp(70, 230, p), y: 17 };
+    case "left": return { x: 17, y: lerp(156, 44, p) };
+    case "right": return id === "scroll" ? { x: PAD_W - 17, y: lerp(44, 156, p) } : { x: PAD_W - 17, y: lerp(156, 44, p) };
+    case "bottom": return { x: lerp(64, 236, p), y: PAD_H - 17 };
+    case "top": return { x: lerp(64, 236, p), y: 17 };
   }
 }
 
-const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function progressFromPoint(edge: Edge, id: DemoId, x: number, y: number): number {
+  switch (edge) {
+    case "left": return clamp((156 - y) / (156 - 44));
+    case "right": return id === "scroll" ? clamp((y - 44) / (156 - 44)) : clamp((156 - y) / (156 - 44));
+    case "bottom":
+    case "top": return clamp((x - 64) / (236 - 64));
+  }
+}
+
+function hitEdge(x: number, y: number): Edge | null {
+  if (x <= 42) return "left";
+  if (x >= PAD_W - 42) return "right";
+  if (y <= 42) return "top";
+  if (y >= PAD_H - 42) return "bottom";
+  return null;
+}
 
 /* ---------- Screen pieces ---------- */
 
@@ -173,7 +185,7 @@ function ScreenContent({ id, p, k }: { id: DemoId; p: number; k: number }) {
       const secs = lerp(42, 128, p);
       return (
         <div style={{ position: "absolute", inset: "4.2cqw 0 0", background: "linear-gradient(180deg,#1d2a5b 0%,#8a4fa8 45%,#ff8a5c 78%,#ffc27a 100%)", zIndex: 2 }}>
-          <div style={{ position: "absolute", left: `${lerp(20, 70, p)}%`, top: "30%", width: "9cqw", height: "9cqw", borderRadius: "50%", background: "#fff3c4", transition: "left 120ms linear" }} />
+          <div style={{ position: "absolute", left: `${lerp(20, 70, p)}%`, top: "30%", width: "9cqw", height: "9cqw", borderRadius: "50%", background: "#fff3c4", transition: "left 80ms linear" }} />
           <div style={{ position: "absolute", inset: "auto 0 0 0", height: "22cqw", background: "linear-gradient(0deg,#0a0b12 0%,#161a33 70%)", clipPath: "polygon(0 60%,18% 30%,34% 55%,52% 20%,70% 50%,86% 28%,100% 48%,100% 100%,0 100%)" }} />
           <div style={{ position: "absolute", left: "4cqw", right: "4cqw", bottom: "3.4cqw", color: "#fff", fontSize: "1.8cqw", fontVariantNumeric: "tabular-nums" }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: ".8cqw" }}><span>{mmss(secs)}</span><span>3:00</span></div>
@@ -209,102 +221,133 @@ function ScreenContent({ id, p, k }: { id: DemoId; p: number; k: number }) {
   }
 }
 
-/* ---------- Trackpad ---------- */
+/* ---------- Interactive Trackpad ---------- */
 
-function Pad({ demo, p, k, touching, sliding, land }: { demo: Demo; p: number; k: number; touching: boolean; sliding: boolean; land: number }) {
+export default function DemoStage() {
+  const [index, setIndex] = useState(0);
+  const [p, setP] = useState(0.3);
+  const [phase, setPhase] = useState<GesturePhase>("idle");
+  const [requireDoubleTap, setRequireDoubleTap] = useState(true);
+  const [hint, setHint] = useState<string>("Tap the highlighted edge twice, hold on the 2nd tap, and drag.");
+  const [pulseKey, setPulseKey] = useState(0);
+
+  const svgRef = useRef<SVGSVGElement>(null);
+  const armTimer = useRef<number | null>(null);
+  const lastTapTime = useRef(0);
+  const isHolding = useRef(false);
+  const lastStep = useRef(-1);
+
+  const demo = DEMOS[index];
+  const k = demo.steps ? Math.min(demo.steps, Math.floor(p * demo.steps + 1e-6)) : 0;
+
+  const toPadCoords = (e: ReactPointerEvent<SVGSVGElement>) => {
+    const rect = svgRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return { x: PAD_W / 2, y: PAD_H / 2 };
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * PAD_W,
+      y: ((e.clientY - rect.top) / rect.height) * PAD_H,
+    };
+  };
+
+  const clearArmTimer = () => {
+    if (armTimer.current !== null) {
+      window.clearTimeout(armTimer.current);
+      armTimer.current = null;
+    }
+  };
+
+  const engageDrag = (targetDemo: Demo, x: number, y: number) => {
+    clearArmTimer();
+    isHolding.current = true;
+    setPhase("active");
+    const nextP = progressFromPoint(targetDemo.edge, targetDemo.id, x, y);
+    lastStep.current = targetDemo.steps ? Math.min(targetDemo.steps, Math.floor(nextP * targetDemo.steps + 1e-6)) : 0;
+    setP(nextP);
+    setPulseKey((v) => v + 1);
+    setHint("Holding — drag along the edge!");
+  };
+
+  const handlePointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const { x, y } = toPadCoords(e);
+    const tappedEdge = hitEdge(x, y);
+
+    let activeDemo = demo;
+    if (tappedEdge && tappedEdge !== demo.edge) {
+      const nextIdx = DEMOS.findIndex((d) => d.id === DEFAULT_DEMO_FOR_EDGE[tappedEdge]);
+      if (nextIdx >= 0) {
+        setIndex(nextIdx);
+        activeDemo = DEMOS[nextIdx];
+      }
+    }
+
+    if (!requireDoubleTap) {
+      engageDrag(activeDemo, x, y);
+      return;
+    }
+
+    const now = performance.now();
+    if (phase === "armed" && now - lastTapTime.current <= ARM_WINDOW_MS) {
+      engageDrag(activeDemo, x, y);
+    } else {
+      lastTapTime.current = now;
+      clearArmTimer();
+      setPhase("armed");
+      setPulseKey((v) => v + 1);
+      setHint("Armed! Tap again and hold to drag.");
+      armTimer.current = window.setTimeout(() => {
+        setPhase((cur) => (cur === "armed" ? "idle" : cur));
+        setHint("Tap the highlighted edge twice, hold on the 2nd tap, and drag.");
+      }, ARM_WINDOW_MS);
+    }
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (!isHolding.current) return;
+    const { x, y } = toPadCoords(e);
+    const nextP = progressFromPoint(demo.edge, demo.id, x, y);
+    setP(nextP);
+
+    if (demo.steps > 0) {
+      const nextStep = Math.min(demo.steps, Math.floor(nextP * demo.steps + 1e-6));
+      if (nextStep !== lastStep.current) {
+        lastStep.current = nextStep;
+        setPulseKey((v) => v + 1);
+      }
+    }
+  };
+
+  const handlePointerUp = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    if (isHolding.current) {
+      isHolding.current = false;
+      setPhase("idle");
+      setHint(requireDoubleTap ? "Double-tap and hold any edge to drag again." : "Click and drag along the edge.");
+    }
+  };
+
+  const choose = (i: number) => {
+    clearArmTimer();
+    isHolding.current = false;
+    setIndex(i);
+    setPhase("idle");
+    setP(0.3);
+    setHint(requireDoubleTap ? "Tap the highlighted edge twice, hold on the 2nd tap, and drag." : "Click and drag along the highlighted edge.");
+  };
+
   const strip = (edge: Edge): CSSProperties & { x: number; y: number; w: number; h: number } =>
     edge === "left" ? { x: 8, y: 44, w: 18, h: 112 }
     : edge === "right" ? { x: PAD_W - 26, y: 44, w: 18, h: 112 }
     : edge === "top" ? { x: 64, y: 8, w: 172, h: 18 }
     : { x: 64, y: PAD_H - 26, w: 172, h: 18 };
-  const f = fingerAt(demo.edge, sliding || p > 0 ? p : 0, demo.id);
-  const frac = demo.steps ? p * demo.steps - Math.floor(p * demo.steps + 1e-6) : 0;
-  const stepPulse = sliding && demo.steps > 0 && k > 0 && frac < 0.34 ? frac / 0.34 : -1;
-  const pulse = stepPulse >= 0 ? stepPulse : land;
-  return (
-    <svg className="pad-svg" viewBox={`0 0 ${PAD_W} ${PAD_H}`} role="img" aria-label={`Trackpad: finger on the ${demo.edge} edge.`}>
-      <rect x="1" y="1" width={PAD_W - 2} height={PAD_H - 2} rx="22" fill="#24252a" stroke="rgba(255,255,255,.16)" strokeWidth="2" />
-      {(["left", "right", "top", "bottom"] as Edge[]).map((e) => {
-        const s = strip(e);
-        const on = e === demo.edge;
-        return <rect key={e} x={s.x} y={s.y} width={s.w} height={s.h} rx={9} fill={on ? demo.color : "rgba(255,255,255,.1)"} opacity={on ? (touching ? 1 : 0.72) : 1} style={{ transition: "opacity 160ms" }} />;
-      })}
-      <g style={{ opacity: touching ? 1 : 0, transition: "opacity 140ms" }}>
-        {pulse >= 0 && <circle cx={f.x} cy={f.y} r={12 + 26 * pulse} fill="none" stroke="#fff" strokeWidth="2" opacity={0.75 * (1 - pulse)} />}
-        <circle cx={f.x} cy={f.y} r="12" fill="#f3f1ec" />
-        <circle cx={f.x - 3.5} cy={f.y - 3.5} r="3.5" fill="#fff" opacity=".7" />
-      </g>
-    </svg>
-  );
-}
 
-/* ---------- Stage ---------- */
-
-export default function DemoStage() {
-  const [index, setIndex] = useState(0);
-  const [t, setT] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const [auto, setAuto] = useState(true);
-  const [reduced, setReduced] = useState(false);
-  const [inView, setInView] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const demo = DEMOS[index];
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      setReduced(mq.matches);
-      if (mq.matches) { setPlaying(false); setT(0.86); }
-    };
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const next = useCallback(() => setIndex((i) => (i + 1) % DEMOS.length), []);
-
-  useEffect(() => {
-    if (!playing || !inView) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = now - last;
-      last = now;
-      setT((prev) => {
-        const n = prev + dt / LOOP_MS;
-        if (n >= 1) {
-          if (auto) queueMicrotask(next);
-          return n - 1;
-        }
-        return n;
-      });
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing, inView, auto, next]);
-
-  const choose = (i: number) => {
-    setIndex(i);
-    setAuto(false);
-    setT(reduced ? 0.86 : 0);
-    if (!reduced) setPlaying(true);
-  };
-
-  const { touching, sliding, p, land } = timeline(t);
-  const k = demo.steps ? Math.min(demo.steps, Math.floor(p * demo.steps + 1e-6)) : 0;
+  const f = fingerAt(demo.edge, p, demo.id);
 
   return (
-    <div className="stage" ref={rootRef}>
-      <div className="demo-tabs" role="tablist" aria-label="Choose an action to preview">
+    <div className="stage">
+      <div className="demo-tabs" role="tablist" aria-label="Choose an action to test">
         {DEMOS.map((d, i) => (
           <button key={d.id} role="tab" id={`tab-${d.id}`} aria-selected={i === index} aria-controls="demo-panel" className="demo-tab" onClick={() => choose(i)}>
             {d.label}
@@ -313,25 +356,95 @@ export default function DemoStage() {
       </div>
 
       <div className="stage-body" id="demo-panel" role="tabpanel" aria-labelledby={`tab-${demo.id}`}>
-        <div className="screen" role="img" aria-label={`A Mac screen showing the ${demo.label} action as the trackpad edge is used.`}>
+        <div className="screen" role="img" aria-label={`Interactive Mac screen preview for ${demo.label}.`}>
           <div className="wall" />
           <div className="mbar"><span>●</span><span>Finder</span><span style={{ fontWeight: 400 }}>File</span><span style={{ fontWeight: 400 }}>View</span><i>9:41</i></div>
           <ScreenContent id={demo.id} p={p} k={k} />
         </div>
 
         <div className="pad-wrap">
-          <Pad demo={demo} p={p} k={k} touching={touching} sliding={sliding} land={land} />
+          <svg
+            ref={svgRef}
+            className={`pad-svg pad-interactive ${phase === "active" ? "is-active" : ""}`}
+            viewBox={`0 0 ${PAD_W} ${PAD_H}`}
+            role="application"
+            aria-label={`Interactive trackpad for ${demo.label}. ${hint}`}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+          >
+            <rect x="1" y="1" width={PAD_W - 2} height={PAD_H - 2} rx="22" fill="#24252a" stroke={phase === "active" ? demo.color : "rgba(255,255,255,.16)"} strokeWidth="2" />
+            {(["left", "right", "top", "bottom"] as Edge[]).map((e) => {
+              const s = strip(e);
+              const on = e === demo.edge;
+              return (
+                <rect
+                  key={e}
+                  x={s.x}
+                  y={s.y}
+                  width={s.w}
+                  height={s.h}
+                  rx={9}
+                  fill={on ? demo.color : "rgba(255,255,255,.12)"}
+                  opacity={on ? (phase === "idle" ? 0.8 : 1) : 0.7}
+                  style={{ transition: "opacity 140ms" }}
+                />
+              );
+            })}
+            {pulseKey > 0 && (
+              <circle
+                key={pulseKey}
+                cx={f.x}
+                cy={f.y}
+                r="14"
+                fill="none"
+                stroke={demo.color}
+                strokeWidth="2.5"
+                className="pad-pulse"
+              />
+            )}
+            <g className="pad-dot" style={{ opacity: phase === "idle" ? 0.45 : 1, transition: "opacity 140ms" }}>
+              <circle cx={f.x} cy={f.y} r={phase === "active" ? 14 : 11} fill={phase === "active" ? demo.color : "#f3f1ec"} stroke="#fff" strokeWidth="2" />
+              <circle cx={f.x - 3} cy={f.y - 3} r="3" fill="#fff" opacity=".8" />
+            </g>
+          </svg>
           <p className="pad-caption" aria-live="polite">{demo.caption}</p>
         </div>
       </div>
 
       <div className="stage-ctl">
-        <button className="play" onClick={() => { setPlaying((v) => !v); setAuto(false); }} aria-pressed={playing}>
-          {playing ? "Pause" : "Play"}
-        </button>
-        <label className="sr-only" htmlFor="scrub">Scrub the animation</label>
-        <input id="scrub" className="scrub" type="range" min={0} max={1000} value={Math.round(t * 1000)}
-          onChange={(e) => { setPlaying(false); setAuto(false); setT(Number(e.target.value) / 1000); }} />
+        <span className="stage-status">
+          <i className={`status-dot ${phase}`} style={{ ["--c" as string]: demo.color }} />
+          {hint}
+        </span>
+        <div className="stage-actions">
+          <button
+            type="button"
+            className="play"
+            aria-pressed={requireDoubleTap}
+            onClick={() => {
+              const next = !requireDoubleTap;
+              setRequireDoubleTap(next);
+              setPhase("idle");
+              isHolding.current = false;
+              setHint(next ? "Tap the highlighted edge twice, hold on the 2nd tap, and drag." : "Click and drag along the highlighted edge.");
+            }}
+          >
+            Double-tap: {requireDoubleTap ? "On" : "Off"}
+          </button>
+          <button
+            type="button"
+            className="play"
+            onClick={() => {
+              setP(0.3);
+              setPhase("idle");
+              isHolding.current = false;
+            }}
+          >
+            Reset
+          </button>
+        </div>
       </div>
     </div>
   );
