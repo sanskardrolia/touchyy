@@ -10,10 +10,19 @@ export const metadata: Metadata = {
   description:
     "touchyy is a Mac menu bar app. Slide along an edge of the trackpad to change volume or brightness, scroll, zoom, switch tabs or skip through video. Free download.",
   applicationName: "touchyy",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: "touchyy: use the edges of your Mac trackpad",
     description: "Slide along a trackpad edge to change volume, brightness, scroll, zoom and more. Free download.",
     type: "website",
+    images: [{ url: "/icon.png", width: 512, height: 512, alt: "touchyy logo" }],
   },
 };
 
