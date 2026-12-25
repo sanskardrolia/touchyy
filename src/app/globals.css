@@ -83,6 +83,10 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.1rem; }
 .hero-note { color: var(--muted); font-size: .92rem; margin-top: 1.25rem; max-inline-size: 52ch; margin-inline: auto; }
 .hero-note b { color: var(--ink); font-weight: 600; }
+.hero-kicker { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.hero-kicker svg { width: 15px; height: 15px; flex: none; transform: translateY(-1px); }
+.hero-promo { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; color: var(--muted); font-size: .92rem; margin-top: 1.25rem; max-inline-size: 62ch; margin-inline: auto; }
+.promo-badge { font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: #0e0f11; background: var(--orange); padding: .24em .7em; border-radius: 999px; white-space: nowrap; }
 .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-top: 1.5rem; }
 .hero-pills li { font-size: .86rem; font-weight: 500; color: var(--muted); padding: .35em .85em; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); }
 .hero-stage { margin-top: clamp(2rem, 4.5vw, 3rem); }

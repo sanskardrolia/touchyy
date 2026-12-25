@@ -1,5 +1,5 @@
 import DemoStage from "@/components/DemoStage";
-import { DownloadIcon, Logo } from "@/components/Icons";
+import { AppleIcon, DownloadIcon, Logo } from "@/components/Icons";
 import Reveals from "@/components/Reveals";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -67,7 +67,10 @@ export default function Home() {
 
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-h">
-          <p className="kicker" data-reveal>Free Mac menu bar app · Apple silicon · macOS 14+</p>
+          <p className="kicker hero-kicker" data-reveal>
+            <AppleIcon />
+            <span>Free Mac menu bar app · Apple silicon · macOS 14+</span>
+          </p>
           <h1 id="hero-h" data-reveal style={{ ["--i" as string]: 1 }}>Use the edges of your trackpad.</h1>
           <p className="lede" data-reveal style={{ ["--i" as string]: 2 }}>
             Tap twice and slide along any edge to control volume, brightness, scroll, zoom, tabs, or video — with haptic steps and built-in auto-updates.
@@ -78,11 +81,12 @@ export default function Home() {
             ))}
           </ul>
           <div className="hero-cta" data-reveal style={{ ["--i" as string]: 4 }}>
-            <a className="btn big" href={DMG}><DownloadIcon />Download touchyy.dmg</a>
-            <a className="btn big ghost" href="#install">How to install</a>
+            <a className="btn big" href={DMG}><AppleIcon />Download for Mac</a>
+            <a className="btn big ghost" href="#install"><DownloadIcon />How to install</a>
           </div>
-          <p className="hero-note" data-reveal style={{ ["--i" as string]: 5 }}>
-            12 customizable edge actions. Two-finger gestures stay untouched.
+          <p className="hero-promo" data-reveal style={{ ["--i" as string]: 5 }}>
+            <span className="promo-badge">FREE FOR A LIMITED TIME</span>
+            <span>Download now — 12 customizable edge actions, two-finger gestures stay untouched.</span>
           </p>
 
           <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 6 }}>
@@ -99,7 +103,7 @@ export default function Home() {
                 <div><dt>Mac</dt><dd>Apple silicon (M1 or later)</dd></div>
                 <div><dt>macOS</dt><dd>14 Sonoma or later</dd></div>
                 <div><dt>Trackpad</dt><dd>Built-in or Magic Trackpad</dd></div>
-                <div><dt>Price</dt><dd>Free</dd></div>
+                <div><dt>Price</dt><dd>Free for a limited time</dd></div>
               </dl>
             </div>
             <ol className="install-steps" data-reveal style={{ ["--i" as string]: 1 }}>
