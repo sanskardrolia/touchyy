@@ -84,14 +84,15 @@ export default function Home() {
             <a className="btn big" href={DMG}><AppleIcon />Download for Mac</a>
             <a className="btn big ghost" href="#install"><DownloadIcon />How to install</a>
           </div>
-          <p className="hero-promo" data-reveal style={{ ["--i" as string]: 5 }}>
+
+          <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 5 }}>
+            <DemoStage />
+          </div>
+
+          <p className="hero-promo" data-reveal style={{ ["--i" as string]: 6 }}>
             <span className="promo-badge">FREE FOR A LIMITED TIME</span>
             <span>Download now.</span>
           </p>
-
-          <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 6 }}>
-            <DemoStage />
-          </div>
         </section>
 
         <section className="sec" id="install" aria-labelledby="install-h">
@@ -156,6 +157,15 @@ export default function Home() {
           <a href="#top">Back to top</a>
         </div>
       </footer>
+      <div className="sticky-cta" role="region" aria-label="Download touchyy">
+        <div className="sticky-cta-inner">
+          <span className="sticky-cta-text">
+            <AppleIcon />
+            <span><b>touchyy</b> · Free for a limited time</span>
+          </span>
+          <a className="btn small" href={DMG}><DownloadIcon />Download for Mac</a>
+        </div>
+      </div>
       <Reveals />
     </>
   );

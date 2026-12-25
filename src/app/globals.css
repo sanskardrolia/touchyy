@@ -251,7 +251,15 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 .final { text-align: center; }
 .final .lede { margin-inline: auto; max-inline-size: 60ch; text-wrap: balance; }
 .final .hero-cta { margin-top: 2rem; }
-.foot { border-top: 1px solid var(--line); padding-block: 2.25rem; color: var(--muted); font-size: .95rem; }
+.foot { border-top: 1px solid var(--line); padding-block: 2.25rem 5.75rem; color: var(--muted); font-size: .95rem; }
 .foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--ink); }
+
+/* ---------- Sticky bottom download CTA ---------- */
+.sticky-cta { position: fixed; inset: auto 0 1rem 0; z-index: 45; display: flex; justify-content: center; padding-inline: var(--gutter); pointer-events: none; }
+.sticky-cta-inner { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .55rem .65rem .55rem 1.1rem; border-radius: 999px; background: color-mix(in srgb, var(--raised) 86%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border: 1px solid var(--line-hi); box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55); max-width: 100%; }
+.sticky-cta-text { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--muted); white-space: nowrap; }
+.sticky-cta-text b { color: var(--ink); font-weight: 650; }
+.sticky-cta-text svg { width: 15px; height: 15px; color: var(--ink); flex: none; transform: translateY(-1px); }
+@media (max-width: 520px) { .sticky-cta-text span { display: none; } .sticky-cta-inner { padding: .45rem .5rem .45rem .9rem; } }
