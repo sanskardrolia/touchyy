@@ -8,7 +8,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 export const metadata: Metadata = {
   title: "touchyy: use the edges of your Mac trackpad",
   description:
-    "touchyy is a Mac menu bar app. Slide along an edge of the trackpad to change volume or brightness, scroll, zoom, switch tabs or skip through video. Free download.",
+    "touchyy is a Mac menu bar app. Slide along an edge of the trackpad to change volume or brightness, scroll, zoom, switch tabs or skip through video.",
   applicationName: "touchyy",
   icons: {
     icon: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "touchyy: use the edges of your Mac trackpad",
-    description: "Slide along a trackpad edge to change volume, brightness, scroll, zoom and more. Free download.",
+    description: "Slide along a trackpad edge to change volume, brightness, scroll, zoom and more.",
     type: "website",
     images: [{ url: "/icon.png", width: 512, height: 512, alt: "touchyy logo" }],
   },

@@ -5,7 +5,7 @@ import Reveals from "@/components/Reveals";
 import StickyDownloadCta from "@/components/StickyDownloadCta";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const DMG = "https://github.com/sanskardrolia/touchyy/releases/latest/download/touchyy.dmg";
+const CHECKOUT = "https://checkout.dodopayments.com/session/cks_0Nuq0dPNnk6PopfPfGOkp";
 const LINKEDIN = "https://www.linkedin.com/in/sanskardrolia";
 
 const HERO_FEATURES = [
@@ -62,7 +62,7 @@ export default function Home() {
             <a className="link" href="#install">Install</a>
             <a className="link" href="#faq">FAQ</a>
             <ThemeToggle />
-            <a className="btn small" href={DMG}>Download</a>
+            <a className="btn small" href={CHECKOUT}>Pay $3</a>
           </nav>
         </div>
       </header>
@@ -71,7 +71,7 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="hero-h">
           <p className="kicker hero-kicker" data-reveal>
             <AppleIcon />
-            <span>Free Mac menu bar app · Apple silicon · macOS 14+</span>
+            <span>Mac menu bar app · Apple silicon · macOS 14+</span>
           </p>
           <h1 id="hero-h" data-reveal style={{ ["--i" as string]: 1 }}>Use the edges of your trackpad.</h1>
           <p className="lede" data-reveal style={{ ["--i" as string]: 2 }}>
@@ -83,7 +83,7 @@ export default function Home() {
             ))}
           </ul>
           <div className="hero-cta" id="hero-cta" data-reveal style={{ ["--i" as string]: 4 }}>
-            <a className="btn big" href={DMG}><AppleIcon />Download for Mac</a>
+            <a className="btn big" href={CHECKOUT}><AppleIcon />Pay $3 &amp; Download</a>
             <a className="btn big ghost" href="#install"><DownloadIcon />How to install</a>
           </div>
 
@@ -94,8 +94,8 @@ export default function Home() {
           </div>
 
           <p className="hero-promo" data-reveal style={{ ["--i" as string]: 7 }}>
-            <span className="promo-badge">FREE FOR A LIMITED TIME</span>
-            <span>Download now.</span>
+            <span className="promo-badge">$3 ONE-TIME</span>
+            <span>Supports UPI, Card, Apple Pay &amp; more · Powered by Dodo Payments</span>
           </p>
         </section>
 
@@ -108,12 +108,12 @@ export default function Home() {
                 <div><dt>Mac</dt><dd>Apple silicon (M1 or later)</dd></div>
                 <div><dt>macOS</dt><dd>14 Sonoma or later</dd></div>
                 <div><dt>Trackpad</dt><dd>Built-in or Magic Trackpad</dd></div>
-                <div><dt>Price</dt><dd>Free for a limited time</dd></div>
+                <div><dt>Price</dt><dd>$3 one-time</dd></div>
               </dl>
             </div>
             <ol className="install-steps" data-reveal style={{ ["--i" as string]: 1 }}>
               <li>
-                <b>Download</b> <a href={DMG}>touchyy.dmg</a> and open the disk image.
+                <b>Get touchyy.dmg</b> via <a href={CHECKOUT}>checkout ($3)</a> and open the disk image.
               </li>
               <li>
                 <b>Drag touchyy.app into Applications</b>, then open it from Applications.
@@ -162,7 +162,7 @@ export default function Home() {
         </div>
         <div className="foot-wordmark" aria-hidden="true">TOUCHYY</div>
       </footer>
-      <StickyDownloadCta href={DMG} />
+      <StickyDownloadCta href={CHECKOUT} />
       <Reveals />
     </>
   );

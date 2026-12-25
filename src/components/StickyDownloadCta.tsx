@@ -26,10 +26,10 @@ export default function StickyDownloadCta({ href }: { href: string }) {
       <div className="sticky-cta-inner">
         <span className="sticky-cta-text">
           <AppleIcon />
-          <span><b>touchyy</b> · Free for a limited time</span>
+          <span><b>touchyy</b> · $3 (UPI, Card, Apple Pay)</span>
         </span>
         <a className="btn small" href={href} tabIndex={visible ? 0 : -1}>
-          <DownloadIcon />Download for Mac
+          <DownloadIcon />Pay $3 &amp; Download
         </a>
       </div>
     </div>
