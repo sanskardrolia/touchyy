@@ -1,6 +1,7 @@
 import DemoStage from "@/components/DemoStage";
 import { AppleIcon, DownloadIcon, Logo } from "@/components/Icons";
 import Reveals from "@/components/Reveals";
+import StickyDownloadCta from "@/components/StickyDownloadCta";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const DMG = "https://github.com/sanskardrolia/touchyy/releases/latest/download/touchyy.dmg";
@@ -80,7 +81,7 @@ export default function Home() {
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <div className="hero-cta" data-reveal style={{ ["--i" as string]: 4 }}>
+          <div className="hero-cta" id="hero-cta" data-reveal style={{ ["--i" as string]: 4 }}>
             <a className="btn big" href={DMG}><AppleIcon />Download for Mac</a>
             <a className="btn big ghost" href="#install"><DownloadIcon />How to install</a>
           </div>
@@ -157,15 +158,7 @@ export default function Home() {
           <a href="#top">Back to top</a>
         </div>
       </footer>
-      <div className="sticky-cta" role="region" aria-label="Download touchyy">
-        <div className="sticky-cta-inner">
-          <span className="sticky-cta-text">
-            <AppleIcon />
-            <span><b>touchyy</b> · Free for a limited time</span>
-          </span>
-          <a className="btn small" href={DMG}><DownloadIcon />Download for Mac</a>
-        </div>
-      </div>
+      <StickyDownloadCta href={DMG} />
       <Reveals />
     </>
   );
