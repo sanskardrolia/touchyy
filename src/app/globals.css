@@ -91,6 +91,21 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 .hero-pills li { font-size: .86rem; font-weight: 500; color: var(--muted); padding: .35em .85em; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); }
 .hero-stage { margin-top: clamp(2rem, 4.5vw, 3rem); }
 
+/* ---------- Apple keyboard function keys ("Forget about") ---------- */
+.forget-wrap { margin-top: clamp(2rem, 4vw, 2.75rem); display: grid; justify-items: center; gap: .75rem; }
+.forget-label { font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.apple-kbd { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; border-radius: 14px; background: #141518; border: 1px solid rgba(255, 255, 255, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 18px 40px -22px rgba(0, 0, 0, .75); }
+.apple-key { position: relative; width: 64px; height: 42px; border-radius: 7px; background: linear-gradient(180deg, #2b2d33 0%, #202227 100%); color: #ececef; border: 1px solid rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 0 #0a0b0d, 0 3px 6px rgba(0, 0, 0, .45); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 4px 4px; user-select: none; transition: transform 120ms var(--ease), opacity 160ms; }
+.apple-key::after { content: ""; position: absolute; left: 10%; right: 10%; top: 50%; height: 1.5px; background: color-mix(in srgb, var(--orange) 80%, transparent); transform: rotate(-12deg); border-radius: 2px; opacity: .7; pointer-events: none; }
+.apple-key:hover { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 1px 0 #0a0b0d; }
+.apple-key-ico { width: 15px; height: 15px; display: grid; place-items: center; opacity: .88; }
+.apple-key-ico svg { width: 100%; height: 100%; }
+.apple-key-fn { font-size: 9.5px; font-weight: 550; letter-spacing: .02em; color: rgba(255, 255, 255, .62); line-height: 1; font-variant-numeric: tabular-nums; }
+html[data-theme="light"] .apple-kbd { background: #e2e2dd; border-color: rgba(0, 0, 0, .12); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .08), 0 18px 36px -22px rgba(0, 0, 0, .28); }
+html[data-theme="light"] .apple-key { background: linear-gradient(180deg, #ffffff 0%, #f4f4f2 100%); color: #1b1c20; border-color: rgba(0, 0, 0, .14); box-shadow: inset 0 1px 0 #fff, 0 2px 0 #c9cac5, 0 3px 5px rgba(0, 0, 0, .12); }
+html[data-theme="light"] .apple-key-fn { color: rgba(27, 28, 32, .58); }
+@media (max-width: 560px) { .apple-key { width: 46px; height: 36px; padding: 5px 2px 3px; } .apple-key-ico { width: 13px; height: 13px; } .apple-key-fn { font-size: 8.5px; } }
+
 /* ---------- Demo stage (dark product shot) ---------- */
 .stage-card { max-inline-size: var(--max); margin-inline: auto; padding: clamp(1rem, 2.5vw, 1.75rem); border-radius: 28px; background: var(--night); color: var(--night-ink); border: 1px solid var(--line-hi); box-shadow: var(--shadow); text-align: left; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }

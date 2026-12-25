@@ -1,4 +1,5 @@
 import DemoStage from "@/components/DemoStage";
+import ForgetKeys from "@/components/ForgetKeys";
 import { AppleIcon, DownloadIcon, Logo } from "@/components/Icons";
 import Reveals from "@/components/Reveals";
 import StickyDownloadCta from "@/components/StickyDownloadCta";
@@ -86,11 +87,13 @@ export default function Home() {
             <a className="btn big ghost" href="#install"><DownloadIcon />How to install</a>
           </div>
 
-          <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 5 }}>
+          <ForgetKeys />
+
+          <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 6 }}>
             <DemoStage />
           </div>
 
-          <p className="hero-promo" data-reveal style={{ ["--i" as string]: 6 }}>
+          <p className="hero-promo" data-reveal style={{ ["--i" as string]: 7 }}>
             <span className="promo-badge">FREE FOR A LIMITED TIME</span>
             <span>Download now.</span>
           </p>
