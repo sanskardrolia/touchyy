@@ -27,7 +27,8 @@ a { color: inherit; text-underline-offset: .2em; }
 h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
-kbd { font: inherit; font-size: .84em; font-weight: 600; padding: .08em .5em; border-radius: .45em; background: var(--raised); border: 1px solid var(--line-hi); white-space: nowrap; }
+kbd, code { font: inherit; font-size: .84em; font-weight: 600; padding: .08em .5em; border-radius: .45em; background: var(--raised); border: 1px solid var(--line-hi); white-space: nowrap; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; font-size: .86em; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--on-ink); padding: .6rem 1rem; z-index: 100; }
 .skip:focus { left: .5rem; top: .5rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -82,6 +83,9 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.1rem; }
 .hero-note { color: var(--muted); font-size: .92rem; margin-top: 1.25rem; max-inline-size: 52ch; margin-inline: auto; }
 .hero-note b { color: var(--ink); font-weight: 600; }
+.hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin-top: 1.5rem; }
+.hero-pills li { font-size: .86rem; font-weight: 500; color: var(--muted); padding: .35em .85em; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); }
+.hero-stage { margin-top: clamp(2rem, 4.5vw, 3rem); }
 
 /* ---------- Demo stage (dark product shot) ---------- */
 .stage-card { max-inline-size: var(--max); margin-inline: auto; padding: clamp(1rem, 2.5vw, 1.75rem); border-radius: 28px; background: var(--night); color: var(--night-ink); border: 1px solid var(--line-hi); box-shadow: var(--shadow); text-align: left; }
