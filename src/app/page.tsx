@@ -86,7 +86,7 @@ export default function Home() {
           </div>
           <p className="hero-promo" data-reveal style={{ ["--i" as string]: 5 }}>
             <span className="promo-badge">FREE FOR A LIMITED TIME</span>
-            <span>Download now — 12 customizable edge actions, two-finger gestures stay untouched.</span>
+            <span>Download now.</span>
           </p>
 
           <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 6 }}>
