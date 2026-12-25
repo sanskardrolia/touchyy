@@ -157,6 +157,7 @@ export default function Home() {
           </span>
           <a href="#top">Back to top</a>
         </div>
+        <div className="foot-wordmark" aria-hidden="true">TOUCHYY</div>
       </footer>
       <StickyDownloadCta href={DMG} />
       <Reveals />

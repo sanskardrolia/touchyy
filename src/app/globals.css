@@ -251,10 +251,11 @@ html[data-theme="light"] .theme .moon, html:not([data-theme="light"]) .theme .su
 .final { text-align: center; }
 .final .lede { margin-inline: auto; max-inline-size: 60ch; text-wrap: balance; }
 .final .hero-cta { margin-top: 2rem; }
-.foot { border-top: 1px solid var(--line); padding-block: 2.25rem 5.75rem; color: var(--muted); font-size: .95rem; }
+.foot { border-top: 1px solid var(--line); padding-block: 2.25rem 4.75rem; color: var(--muted); font-size: .95rem; overflow: hidden; }
 .foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--ink); }
+.foot-wordmark { width: 100%; margin-top: 2rem; font-family: var(--display); font-weight: 800; font-size: clamp(4.2rem, 21vw, 20rem); line-height: .82; letter-spacing: -.05em; text-align: center; user-select: none; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 20%, transparent) 0%, color-mix(in srgb, var(--ink) 4%, transparent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Sticky bottom download CTA ---------- */
 .sticky-cta { position: fixed; inset: auto 0 1rem 0; z-index: 45; display: flex; justify-content: center; padding-inline: var(--gutter); pointer-events: none; opacity: 0; transform: translateY(14px); transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
