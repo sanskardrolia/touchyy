@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 // Windows betas are pre-releases, which GitHub's /latest/ link skips: update this for each one.
-const EXE = "https://github.com/sanskardrolia/touchyy/releases/download/windows-v0.9.0/touchyy-windows-x64.exe";
+const EXE = "https://github.com/sanskardrolia/touchyy/releases/download/windows-v0.9.1/touchyy-windows-setup.exe";
 
 type OS = "mac" | "windows";
 const noop = () => () => {};
@@ -55,9 +55,9 @@ export default function Install({ dmg, macButton, windowsIcon }: { dmg: string; 
             Needs 64-bit Windows 10 or 11 and a laptop with a Precision Touchpad. This is an early beta that hasn’t been tested on real laptops yet, so expect problems.
           </p>
           <ol className="install-steps">
-            <li><b>Download</b> <a href={EXE}>touchyy-windows-x64.exe</a>. It’s under 1 MB, with nothing else to install.</li>
-            <li><b>Move it somewhere it can stay</b>, such as Documents, then open it.</li>
+            <li><b>Download</b> <a href={EXE}>touchyy-windows-setup.exe</a> and open it. It’s under 1 MB.</li>
             <li>If Windows shows <b>Windows protected your PC</b>, click <b>More info</b>, then <b>Run anyway</b>. The beta isn’t code-signed yet.</li>
+            <li><b>Follow the installer.</b> It installs for your account only and doesn’t need an administrator.</li>
             <li>Find touchyy in the <b>system tray</b>, by the clock. Click the icon to choose what each edge does.</li>
           </ol>
           <a className="btn-tile" href={EXE}><i>{windowsIcon}</i>Download for Windows</a>

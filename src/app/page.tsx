@@ -58,7 +58,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "How do I uninstall it?",
-    a: <>On a Mac, quit touchyy from the menu bar, then drag it from Applications to the Trash. On Windows, turn off “Open when I sign in”, quit it from the system tray and delete the file.</>,
+    a: <>On a Mac, quit touchyy from the menu bar, then drag it from Applications to the Trash. On Windows, open Settings → Apps → Installed apps, find touchyy and choose Uninstall.</>,
   },
 ];
 
