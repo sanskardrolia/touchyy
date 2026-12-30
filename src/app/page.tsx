@@ -13,8 +13,15 @@ const HERO_FEATURES = [
   "Smooth Scroll",
   "Video Seek & Tracks",
   "Zoom, Tabs & Desktops",
+  "Screenshot, Clipboard & Lock",
   "Haptic Clicks",
   "Auto-Updates",
+];
+
+const TOP_SECTIONS = [
+  { name: "Screenshot", color: "var(--blue)", detail: "Capture an area, the whole screen, or press your own shortcut." },
+  { name: "Clipboard", color: "var(--orange)", detail: "Open your Mac’s clipboard history. Needs macOS 26 or later." },
+  { name: "Lock", color: "var(--pink)", detail: "Lock your Mac right away." },
 ];
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
@@ -31,6 +38,10 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   {
     q: "Why do I tap twice before sliding?",
     a: <>So a stray touch near the edge never changes your volume. The first tap arms the edge, the second starts the slide. You can turn it off in Settings.</>,
+  },
+  {
+    q: "How do I turn on the three top sections?",
+    a: <>Open <b>Settings → Edges → Top</b> and set <b>Use as</b> to <b>3 Sections</b>. The top edge stays a slider until you do.</>,
   },
   {
     q: "Will it interfere with two-finger scrolling?",
@@ -99,6 +110,27 @@ export default function Home() {
           </p>
         </section>
 
+        <section className="sec" id="sections" aria-labelledby="sections-h">
+          <div className="wrap split">
+            <div>
+              <p className="kicker">New in 2.2</p>
+              <h2 className="h2" id="sections-h" data-reveal>Three shortcuts along the top.</h2>
+              <p className="lede" data-reveal style={{ ["--i" as string]: 1 }}>
+                Keep the top edge as a slider, or split it into three sections. Double-tap one to run it. You choose the action
+                and the haptic click for each.
+              </p>
+            </div>
+            <div data-reveal style={{ ["--i" as string]: 1 }}>
+              <div className="tri-pad" aria-hidden="true">
+                {TOP_SECTIONS.map((s) => <span key={s.name} style={{ ["--c" as string]: s.color }}>{s.name}</span>)}
+              </div>
+              <dl className="facts">
+                {TOP_SECTIONS.map((s) => <div key={s.name}><dt>{s.name}</dt><dd>{s.detail}</dd></div>)}
+              </dl>
+            </div>
+          </div>
+        </section>
+
         <section className="sec" id="install" aria-labelledby="install-h">
           <div className="wrap split">
             <div className="stack">
@@ -124,7 +156,7 @@ export default function Home() {
                 <code>xattr -cr /Applications/touchyy.app</code> in Terminal).
               </li>
               <li>
-                Allow <b>Accessibility</b> when prompted if you use Scroll, Zoom, Tabs, or Video Seek.
+                Allow <b>Accessibility</b> when prompted if you use Scroll, Zoom, Tabs, Video Seek, Screenshot, or Clipboard.
               </li>
             </ol>
           </div>

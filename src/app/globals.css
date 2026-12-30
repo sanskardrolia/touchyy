@@ -265,6 +265,12 @@ html[data-theme="light"] .apple-key-fn { color: rgba(27, 28, 32, .56); }
 .facts dt { color: var(--muted); }
 .facts dd { font-weight: 550; text-align: right; }
 
+/* ---------- Top edge sections ---------- */
+.tri-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-content: start; aspect-ratio: 1.9; padding: 10px; border-radius: 22px; background: var(--raised); border: 1px solid var(--line-hi); box-shadow: var(--shadow); }
+.tri-pad span { padding-block: .8rem; text-align: center; font-size: .86rem; font-weight: 600; color: var(--ink); background: color-mix(in srgb, var(--c) 28%, transparent); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); border-radius: 5px; }
+.tri-pad span:first-child { border-radius: 13px 5px 5px 5px; }
+.tri-pad span:last-child { border-radius: 5px 13px 5px 5px; }
+
 /* ---------- FAQ ---------- */
 .faq { border-top: 1px solid var(--line); max-inline-size: 760px; margin: clamp(2rem, 4vw, 3rem) auto 0; text-align: left; }
 .faq details { border-bottom: 1px solid var(--line); }
