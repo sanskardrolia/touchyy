@@ -4,6 +4,12 @@ export const ArrowIcon = () => (
 export const DownloadIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" /></svg>
 );
+export const WindowsIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z" />
+  </svg>
+);
+
 export const AppleIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M16.36 12.7c-.02-2.23 1.82-3.3 1.9-3.35-1.04-1.52-2.66-1.73-3.23-1.76-1.36-.14-2.68.81-3.38.81-.71 0-1.79-.79-2.95-.77-1.51.02-2.91.88-3.68 2.23-1.58 2.74-.4 6.79 1.13 9 .75 1.09 1.64 2.31 2.81 2.27 1.14-.05 1.57-.73 2.95-.73 1.37 0 1.76.73 2.95.71 1.22-.02 1.99-1.1 2.73-2.2.87-1.26 1.22-2.49 1.24-2.55-.03-.01-2.37-.91-2.47-3.66zM14.15 6.1c.62-.76 1.05-1.8.93-2.85-.9.04-2 .6-2.64 1.35-.57.66-1.08 1.73-.94 2.75 1 .08 2.03-.5 2.65-1.25z" />

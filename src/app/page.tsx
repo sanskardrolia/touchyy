@@ -4,7 +4,8 @@ import EdgeArt from "@/components/EdgeArt";
 import FootWord from "@/components/FootWord";
 import ForgetKeys from "@/components/ForgetKeys";
 import HeroPad from "@/components/HeroPad";
-import { AppleIcon, ArrowIcon, Logo } from "@/components/Icons";
+import { AppleIcon, ArrowIcon, Logo, WindowsIcon } from "@/components/Icons";
+import Install from "@/components/Install";
 import Reveals from "@/components/Reveals";
 import Silk from "@/components/Silk";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -48,12 +49,16 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: <>Yes. touchyy detects both built-in MacBook trackpads and external Magic Trackpads, including ones connected later.</>,
   },
   {
+    q: "Is there a Windows version?",
+    a: <>Yes, as an early <a href="#windows">beta</a> for 64-bit Windows 10 and 11 laptops with a Precision Touchpad. It has no haptics, changes brightness on built-in displays only, and opens the download page for updates.</>,
+  },
+  {
     q: "How do updates work?",
-    a: <>touchyy checks for new releases automatically (or from the menu bar), downloads the latest DMG, updates the app, and removes the installer file.</>,
+    a: <>On a Mac, touchyy checks for new releases automatically (or from the menu bar), downloads the latest DMG, updates the app, and removes the installer file.</>,
   },
   {
     q: "How do I uninstall it?",
-    a: <>Quit touchyy from the menu bar, then drag it from Applications to the Trash.</>,
+    a: <>On a Mac, quit touchyy from the menu bar, then drag it from Applications to the Trash. On Windows, turn off “Open when I sign in”, quit it from the system tray and delete the file.</>,
   },
 ];
 
@@ -94,6 +99,7 @@ export default function Home() {
               <DownloadButton href="#install" />
               <a className="btn-soft" href="#demo">Try it here</a>
             </div>
+            <p className="hero-also" data-reveal style={{ ["--i" as string]: 4 }}>On Windows? <a href="#windows">Try the beta</a></p>
           </div>
           <HeroPad />
         </section>
@@ -137,21 +143,7 @@ export default function Home() {
         <section className="sec washed" id="install" aria-labelledby="install-h">
           <div className="wash" aria-hidden="true"><i /><i /><i /><i /></div>
           <div className="wrap">
-            <div className="sheet" data-reveal>
-              <h2 className="h2" id="install-h">On your Mac in a minute.</h2>
-              <p className="dim">Needs an Apple silicon Mac with macOS 14 or later. Works with the built-in trackpad and Magic Trackpad.</p>
-              <ol className="install-steps">
-                <li><b>Download</b> <a href={DMG}>touchyy.dmg</a> and open the disk image.</li>
-                <li><b>Drag touchyy.app into Applications</b>, then open it from there.</li>
-                <li>
-                  If macOS shows <b>“touchyy” Not Opened</b>, click <b>Done</b>, open{" "}
-                  <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. Or run{" "}
-                  <code>xattr -cr /Applications/touchyy.app</code> in Terminal.
-                </li>
-                <li>Allow <b>Accessibility</b> if you use Scroll, Zoom, Tabs, Video Seek, Screenshot or Clipboard.</li>
-              </ol>
-              <DownloadButton label="Download touchyy.dmg" />
-            </div>
+            <Install dmg={DMG} macButton={<DownloadButton label="Download touchyy.dmg" />} windowsIcon={<WindowsIcon />} />
           </div>
         </section>
 
