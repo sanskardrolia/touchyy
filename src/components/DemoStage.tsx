@@ -374,7 +374,7 @@ export default function DemoStage() {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
           >
-            <rect x="1" y="1" width={PAD_W - 2} height={PAD_H - 2} rx="22" fill="#24252a" stroke={phase === "active" ? demo.color : "rgba(255,255,255,.16)"} strokeWidth="2" />
+            <rect x="1" y="1" width={PAD_W - 2} height={PAD_H - 2} rx="22" fill="var(--pad)" stroke={phase === "active" ? demo.color : "var(--pad-line)"} strokeWidth="2" />
             {(["left", "right", "top", "bottom"] as Edge[]).map((e) => {
               const s = strip(e);
               const on = e === demo.edge;
@@ -386,7 +386,7 @@ export default function DemoStage() {
                   width={s.w}
                   height={s.h}
                   rx={9}
-                  fill={on ? demo.color : "rgba(255,255,255,.12)"}
+                  fill={on ? demo.color : "var(--pad-strip)"}
                   opacity={on ? (phase === "idle" ? 0.8 : 1) : 0.7}
                   style={{ transition: "opacity 140ms" }}
                 />
@@ -405,7 +405,7 @@ export default function DemoStage() {
               />
             )}
             <g className="pad-dot" style={{ opacity: phase === "idle" ? 0.45 : 1, transition: "opacity 140ms" }}>
-              <circle cx={f.x} cy={f.y} r={phase === "active" ? 14 : 11} fill={phase === "active" ? demo.color : "#f3f1ec"} stroke="#fff" strokeWidth="2" />
+              <circle cx={f.x} cy={f.y} r={phase === "active" ? 14 : 11} fill={phase === "active" ? demo.color : "var(--pad-dot)"} stroke="#fff" strokeWidth="2" />
               <circle cx={f.x - 3} cy={f.y - 3} r="3" fill="#fff" opacity=".8" />
             </g>
           </svg>

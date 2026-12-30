@@ -4,8 +4,9 @@
   --ink: #f3f3f4; --muted: #92959c; --faint: #4a4d54;
   --line: #24262b; --line-hi: #34363c; --on-ink: #0e0f11;
   --shadow: 0 30px 80px -40px rgba(0, 0, 0, .8);
-  /* The demo stage is a dark product shot in both themes. */
-  --night: #121316; --night-2: #1b1c20; --night-ink: #eceae6; --night-dim: #9b9ca3; --night-line: rgba(255, 255, 255, .14);
+  /* Demo stage: card, controls and the drawn trackpad. */
+  --night: #121316; --night-2: #1b1c20; --night-ink: #eceae6; --night-dim: #9b9ca3; --night-line: rgba(255, 255, 255, .14); --night-hover: rgba(255, 255, 255, .08); --night-on: rgba(255, 255, 255, .12);
+  --pad: #24252a; --pad-line: rgba(255, 255, 255, .16); --pad-strip: rgba(255, 255, 255, .12); --pad-dot: #f3f1ec;
   --orange: #ff9f0a; --blue: #0a84ff; --green: #30d158; --purple: #bf5af2; --yellow: #f5bf00; --cyan: #32ade6; --teal: #00bdae; --slate: #8a9bbd; --brown: #b8966a; --pink: #ff375f;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --max: 1120px; --gutter: clamp(1.25rem, 4vw, 2rem);
@@ -17,6 +18,8 @@ html[data-theme="light"] {
   --ink: #16171a; --muted: #62656c; --faint: #b9bbc0;
   --line: #e4e4df; --line-hi: #d2d3ce; --on-ink: #fafaf8;
   --shadow: 0 30px 70px -40px rgba(20, 20, 30, .35);
+  --night: #ffffff; --night-2: #f1f1ee; --night-ink: #16171a; --night-dim: #62656c; --night-line: rgba(0, 0, 0, .14); --night-hover: rgba(0, 0, 0, .05); --night-on: rgba(0, 0, 0, .08);
+  --pad: #ececea; --pad-line: rgba(0, 0, 0, .16); --pad-strip: rgba(0, 0, 0, .12); --pad-dot: #4a4d54;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -119,12 +122,12 @@ html[data-theme="light"] .apple-kbd { background: #e3e3de; border-color: rgba(0,
 html[data-theme="light"] .apple-key { background: linear-gradient(180deg, #ffffff 0%, #f5f5f3 100%); color: #1b1c20; border-color: rgba(0, 0, 0, .12); box-shadow: inset 0 1px 0 #fff, 0 2px 0 #c9cac5, 0 3px 5px rgba(0, 0, 0, .12); }
 html[data-theme="light"] .apple-key-fn { color: rgba(27, 28, 32, .56); }
 
-/* ---------- Demo stage (dark product shot) ---------- */
+/* ---------- Demo stage ---------- */
 .stage-card { max-inline-size: var(--max); margin-inline: auto; padding: clamp(1rem, 2.5vw, 1.75rem); border-radius: 28px; background: var(--night); color: var(--night-ink); border: 1px solid var(--line-hi); box-shadow: var(--shadow); text-align: left; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .demo-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
 .demo-tab { background: transparent; border: 0; padding: .42em 1em; border-radius: 99px; color: var(--night-dim); cursor: pointer; font-weight: 500; font-size: .95rem; box-shadow: inset 0 0 0 1px var(--night-line); transition: background-color 160ms, color 160ms; }
-.demo-tab:hover { color: var(--night-ink); background: rgba(255, 255, 255, .06); }
+.demo-tab:hover { color: var(--night-ink); background: var(--night-hover); }
 .demo-tab[aria-selected="true"] { background: var(--night-ink); color: var(--night); box-shadow: none; }
 .stage-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
 @media (max-width: 900px) { .stage-body { grid-template-columns: minmax(0, 1fr); } }
@@ -154,7 +157,7 @@ html[data-theme="light"] .apple-key-fn { color: rgba(27, 28, 32, .56); }
 @keyframes pad-ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
 .pad-caption { color: var(--night-ink); font-size: 1.05rem; line-height: 1.45; min-height: 3.2em; }
 .pad-caption b { font-weight: 600; }
-.stage-card kbd { background: rgba(255, 255, 255, .08); border-color: var(--night-line); }
+.stage-card kbd { background: var(--night-hover); border-color: var(--night-line); }
 .stage-ctl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--night-line); padding-top: 1rem; }
 .stage-status { display: inline-flex; align-items: center; gap: .6rem; color: var(--night-dim); font-size: .92rem; }
 .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--night-dim); flex: none; transition: background-color 150ms, box-shadow 150ms; }
@@ -162,8 +165,8 @@ html[data-theme="light"] .apple-key-fn { color: rgba(27, 28, 32, .56); }
 .status-dot.active { background: var(--c, #30d158); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, #30d158) 38%, transparent); }
 .stage-actions { display: flex; align-items: center; gap: .5rem; }
 .play { background: transparent; border: 0; color: var(--night-ink); cursor: pointer; padding: .4em .95em; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--night-line); font-size: .88rem; transition: background-color 160ms; }
-.play:hover { background: rgba(255, 255, 255, .08); }
-.play[aria-pressed="true"] { background: rgba(255, 255, 255, .12); }
+.play:hover { background: var(--night-hover); }
+.play[aria-pressed="true"] { background: var(--night-on); }
 
 /* ---------- How it works ---------- */
 .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 4rem); text-align: left; }
