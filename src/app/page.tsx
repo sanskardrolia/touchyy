@@ -1,28 +1,24 @@
+import Actions from "@/components/Actions";
 import DemoStage from "@/components/DemoStage";
+import EdgeArt from "@/components/EdgeArt";
+import FootWord from "@/components/FootWord";
 import ForgetKeys from "@/components/ForgetKeys";
-import { AppleIcon, DownloadIcon, Logo } from "@/components/Icons";
+import HeroPad from "@/components/HeroPad";
+import { AppleIcon, ArrowIcon, Logo } from "@/components/Icons";
 import Reveals from "@/components/Reveals";
-import StickyDownloadCta from "@/components/StickyDownloadCta";
+import Silk from "@/components/Silk";
 import ThemeToggle from "@/components/ThemeToggle";
+import TopSections from "@/components/TopSections";
 
 const DMG = "https://github.com/sanskardrolia/touchyy/releases/latest/download/touchyy.dmg";
+const RELEASES = "https://github.com/sanskardrolia/touchyy/releases";
 const LINKEDIN = "https://www.linkedin.com/in/sanskardrolia";
 
-const HERO_FEATURES = [
-  "Volume & Brightness",
-  "Smooth Scroll",
-  "Video Seek & Tracks",
-  "Zoom, Tabs & Desktops",
-  "Screenshot, Clipboard & Lock",
-  "Haptic Clicks",
-  "Auto-Updates",
-];
-
-const TOP_SECTIONS = [
-  { name: "Screenshot", color: "var(--blue)", detail: "Capture an area, the whole screen, or press your own shortcut." },
-  { name: "Clipboard", color: "var(--orange)", detail: "Open your Mac’s clipboard history. Needs macOS 26 or later." },
-  { name: "Lock", color: "var(--pink)", detail: "Lock your Mac right away." },
-];
+const STEPS = [
+  { title: "Tap", line: "Touch any edge once.", body: "This arms the edge. A stray touch on its own never changes anything." },
+  { title: "Tap again", line: "Keep your finger down.", body: "You feel a click from the trackpad, so you know the edge is yours." },
+  { title: "Slide", line: "Move along the edge.", body: "Volume and brightness move in 5% or 10% steps, with a click for each one." },
+] as const;
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
@@ -61,112 +57,108 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
 ];
 
+const DownloadButton = ({ href = DMG, label = "Download for Mac" }: { href?: string; label?: string }) => (
+  <a className="btn-tile" href={href}><i><AppleIcon /></i>{label}</a>
+);
+
 export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
 
-      <header className="topbar" id="top">
-        <div className="wrap">
-          <a className="brand" href="#top"><Logo />touchyy</a>
-          <nav className="nav" aria-label="Main">
-            <a className="link" href="#install">Install</a>
-            <a className="link" href="#faq">FAQ</a>
-            <ThemeToggle />
-            <a className="btn small" href={DMG}>Download</a>
-          </nav>
-        </div>
+      <header className="nav-pill" id="top">
+        <a className="brand" href="#top"><Logo />touchyy</a>
+        <nav aria-label="Main">
+          <a className="link" href="#how">How it works</a>
+          <a className="link" href="#install">Install</a>
+          <a className="link" href="#faq">FAQ</a>
+          <ThemeToggle />
+          <a className="btn-gloss" href={DMG}>Download<i><ArrowIcon /></i></a>
+        </nav>
       </header>
 
       <main id="main">
-        <section className="hero wrap" aria-labelledby="hero-h">
-          <p className="kicker hero-kicker" data-reveal>
-            <AppleIcon />
-            <span>Free Mac menu bar app · Apple silicon · macOS 14+</span>
-          </p>
-          <h1 id="hero-h" data-reveal style={{ ["--i" as string]: 1 }}>Use the edges of your trackpad.</h1>
-          <p className="lede" data-reveal style={{ ["--i" as string]: 2 }}>
-            Tap twice and slide any edge to adjust volume, brightness, scroll, zoom, or video.
-          </p>
-          <ul className="hero-pills" data-reveal style={{ ["--i" as string]: 3 }} aria-label="Key capabilities">
-            {HERO_FEATURES.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <div className="hero-cta" id="hero-cta" data-reveal style={{ ["--i" as string]: 4 }}>
-            <a className="btn big" href={DMG}><AppleIcon />Download for Mac</a>
-            <a className="btn big ghost" href="#install"><DownloadIcon />How to install</a>
+        <section className="hero" aria-labelledby="hero-h">
+          <div className="hero-bg" aria-hidden="true">
+            <div><div className="wash"><i /><i /><i /><i /></div><Silk /></div>
           </div>
-
-          <ForgetKeys />
-
-          <div className="stage-card hero-stage" id="demo" data-reveal style={{ ["--i" as string]: 6 }}>
-            <DemoStage />
+          <div className="wrap">
+            <p className="hero-tag" data-reveal>
+              Free for a limited time
+            </p>
+            <h1 id="hero-h" data-reveal style={{ ["--i" as string]: 1 }}>Use the edges of your trackpad.</h1>
+            <p className="lede" data-reveal style={{ ["--i" as string]: 2 }}>
+              Slide along an edge to change volume and brightness, scroll, zoom or skip through video.
+            </p>
+            <div className="hero-cta" data-reveal style={{ ["--i" as string]: 3 }}>
+              <DownloadButton href="#install" />
+              <a className="btn-soft" href="#demo">Try it here</a>
+            </div>
           </div>
-
-          <p className="hero-promo" data-reveal style={{ ["--i" as string]: 7 }}>
-            <span className="promo-badge">FREE FOR A LIMITED TIME</span>
-            <span>Download now.</span>
-          </p>
+          <HeroPad />
         </section>
 
-        <section className="sec" id="sections" aria-labelledby="sections-h">
-          <div className="wrap split">
-            <div>
-              <p className="kicker">New in 2.2</p>
-              <h2 className="h2" id="sections-h" data-reveal>Three shortcuts along the top.</h2>
-              <p className="lede" data-reveal style={{ ["--i" as string]: 1 }}>
-                Keep the top edge as a slider, or split it into three sections. Double-tap one to run it. You choose the action
-                and the haptic click for each.
-              </p>
-            </div>
-            <div data-reveal style={{ ["--i" as string]: 1 }}>
-              <div className="tri-pad" aria-hidden="true">
-                {TOP_SECTIONS.map((s) => <span key={s.name} style={{ ["--c" as string]: s.color }}>{s.name}</span>)}
-              </div>
-              <dl className="facts">
-                {TOP_SECTIONS.map((s) => <div key={s.name}><dt>{s.name}</dt><dd>{s.detail}</dd></div>)}
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec" id="install" aria-labelledby="install-h">
-          <div className="wrap split">
-            <div className="stack">
-              <p className="kicker">How to download &amp; install</p>
-              <h2 className="h2" id="install-h" data-reveal>On your Mac in a minute.</h2>
-              <dl className="facts" data-reveal style={{ ["--i" as string]: 1 }}>
-                <div><dt>Mac</dt><dd>Apple silicon (M1 or later)</dd></div>
-                <div><dt>macOS</dt><dd>14 Sonoma or later</dd></div>
-                <div><dt>Trackpad</dt><dd>Built-in or Magic Trackpad</dd></div>
-                <div><dt>Price</dt><dd>Free for a limited time</dd></div>
-              </dl>
-            </div>
-            <ol className="install-steps" data-reveal style={{ ["--i" as string]: 1 }}>
-              <li>
-                <b>Download</b> <a href={DMG}>touchyy.dmg</a> and open the disk image.
-              </li>
-              <li>
-                <b>Drag touchyy.app into Applications</b>, then open it from Applications.
-              </li>
-              <li>
-                If macOS shows <b>“touchyy” Not Opened</b>: click <b>Done</b>, open{" "}
-                <b>System Settings → Privacy &amp; Security</b>, and click <b>Open Anyway</b> (or run{" "}
-                <code>xattr -cr /Applications/touchyy.app</code> in Terminal).
-              </li>
-              <li>
-                Allow <b>Accessibility</b> when prompted if you use Scroll, Zoom, Tabs, Video Seek, Screenshot, or Clipboard.
-              </li>
+        <section className="sec" id="how" aria-labelledby="how-h">
+          <div className="wrap">
+            <h2 className="h2 big center" id="how-h" data-reveal><u>Tap</u>, <u>tap again</u>, <u>slide</u>.</h2>
+            <ol className="step-cards">
+              {STEPS.map((s, i) => (
+                <li key={s.title} data-reveal style={{ ["--i" as string]: i }}>
+                  <h3>{s.title}</h3>
+                  <b>{s.line}</b>
+                  <p>{s.body}</p>
+                  <EdgeArt step={(i + 1) as 1 | 2 | 3} />
+                </li>
+              ))}
             </ol>
           </div>
         </section>
 
-        <section className="sec center" id="faq" aria-labelledby="faq-h">
+        <section className="sec" id="demo" aria-labelledby="demo-h">
+          <div className="wrap center">
+            <h2 className="h2" id="demo-h" data-reveal>Try it <span>right here.</span></h2>
+            <p className="lede" data-reveal>Pick an action, then use the drawn trackpad.</p>
+            <div className="glow-frame" data-reveal><div className="stage-card"><DemoStage /></div></div>
+          </div>
+        </section>
+
+        <section className="sec" id="sections" aria-labelledby="sections-h">
+          <div className="wrap"><TopSections /></div>
+        </section>
+
+        <section className="sec" id="actions" aria-labelledby="actions-h">
+          <div className="wrap center">
+            <h2 className="h2" id="actions-h" data-reveal>Four edges. <span>You choose what they do.</span></h2>
+            <ForgetKeys />
+            <Actions />
+          </div>
+        </section>
+
+        <section className="sec washed" id="install" aria-labelledby="install-h">
+          <div className="wash" aria-hidden="true"><i /><i /><i /><i /></div>
           <div className="wrap">
-            <p className="kicker">FAQ</p>
-            <h2 className="h2" id="faq-h" data-reveal>Questions</h2>
-            <div className="faq" data-reveal style={{ ["--i" as string]: 1 }}>
+            <div className="sheet" data-reveal>
+              <h2 className="h2" id="install-h">On your Mac in a minute.</h2>
+              <p className="dim">Needs an Apple silicon Mac with macOS 14 or later. Works with the built-in trackpad and Magic Trackpad.</p>
+              <ol className="install-steps">
+                <li><b>Download</b> <a href={DMG}>touchyy.dmg</a> and open the disk image.</li>
+                <li><b>Drag touchyy.app into Applications</b>, then open it from there.</li>
+                <li>
+                  If macOS shows <b>“touchyy” Not Opened</b>, click <b>Done</b>, open{" "}
+                  <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>. Or run{" "}
+                  <code>xattr -cr /Applications/touchyy.app</code> in Terminal.
+                </li>
+                <li>Allow <b>Accessibility</b> if you use Scroll, Zoom, Tabs, Video Seek, Screenshot or Clipboard.</li>
+              </ol>
+              <DownloadButton label="Download touchyy.dmg" />
+            </div>
+          </div>
+        </section>
+
+        <section className="sec" id="faq" aria-labelledby="faq-h">
+          <div className="wrap faq-grid">
+            <h2 className="h2" id="faq-h" data-reveal>Questions, <span>answered.</span></h2>
+            <div className="faq" data-reveal>
               {FAQ.map((f) => (
                 <details key={f.q}>
                   <summary>{f.q}</summary>
@@ -179,22 +171,27 @@ export default function Home() {
       </main>
 
       <footer className="foot">
-        <div className="wrap">
-          <span>
-            Made with love by{" "}
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-              Sanskar Drolia
-            </a>{" "}
-            ·{" "}
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-              linkedin.com/in/sanskardrolia
-            </a>
-          </span>
-          <a href="#top">Back to top</a>
+        <div className="foot-call">
+          <h2 className="h2">Keep your hand <span>on the trackpad.</span></h2>
+          <DownloadButton />
         </div>
-        <div className="foot-wordmark" aria-hidden="true">TOUCHYY</div>
+        <div className="foot-panels">
+          <div>
+            <p>Made with love by</p>
+            <a className="foot-big" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Sanskar Drolia<ArrowIcon /></a>
+          </div>
+          <nav aria-label="Footer">
+            <p>Menu</p>
+            <a href="#how">How it works</a>
+            <a href="#install">Install</a>
+            <a href="#demo">Demo</a>
+            <a href="#faq">FAQ</a>
+            <a href={RELEASES} target="_blank" rel="noopener noreferrer">Releases</a>
+            <a href="#top">Back to top</a>
+          </nav>
+        </div>
+        <FootWord />
       </footer>
-      <StickyDownloadCta href={DMG} />
       <Reveals />
     </>
   );

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display", weight: ["600", "700", "800"] });
+const display = Newsreader({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500"], style: ["normal", "italic"] });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
@@ -26,14 +26,14 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0e0f11", colorScheme: "dark light" };
+export const viewport: Viewport = { themeColor: "#fdfcfa", colorScheme: "light dark" };
 
 // Runs before first paint: reveal animations only hide content when JS runs, and the saved theme is applied without a flash.
-const boot = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('touchyy-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
+const boot = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('touchyy-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme='light'}catch(e){document.documentElement.dataset.theme='light'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>
       <body>{children}</body>
     </html>
